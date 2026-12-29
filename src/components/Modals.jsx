@@ -29,7 +29,9 @@ export function CompleteSessionModal({ patient, protocol, summary, onSave, onClo
           ? Math.max(summary.peakFlexionDeg || 0, patient.sessions?.at(-1)?.peakFlexionDeg || 90)
           : summary.peakFlexionDeg,
       minExtensionLagDeg:
-        summary.minExtensionLagDeg !== null ? summary.minExtensionLagDeg : 0,
+        protocol.type === 'extension' && summary.minExtensionLagDeg !== null
+          ? summary.minExtensionLagDeg
+          : null,
       avgHoldSec: summary.avgHoldSec,
       avgAsymmetryDeg: summary.avgAsymmetryDeg,
       formQualityScore: summary.formQualityScore || 85,

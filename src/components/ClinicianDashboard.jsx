@@ -498,6 +498,7 @@ export default function ClinicianDashboard({
                         stroke="#ad620a"
                         strokeWidth={2.2}
                         dot={{ r: 3.5 }}
+                        connectNulls
                       />
                     </LineChart>
                   </ResponsiveContainer>
