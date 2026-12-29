@@ -549,7 +549,11 @@ export default function PatientSession({
                     / {protocol.targetReps}
                   </span>
                 </div>
-                <div className="metric-sub">{protocol.targetSets} sets prescribed</div>
+                <div className="metric-sub">
+                  {telemetry.repCount >= protocol.targetReps
+                    ? 'Set complete — ready to log'
+                    : `${protocol.targetSets} sets prescribed`}
+                </div>
               </div>
 
               <div className="metric-cell">
@@ -643,6 +647,16 @@ export default function PatientSession({
           </div>
         </aside>
       </div>
+
+      {showCompleteModal && (
+        <CompleteSessionModal
+          patient={patient}
+          protocol={protocol}
+          summary={telemetry.summary}
+          onSave={handleSaveCompleted}
+          onClose={() => setShowCompleteModal(false)}
+        />
+      )}
     </section>
   );
 }

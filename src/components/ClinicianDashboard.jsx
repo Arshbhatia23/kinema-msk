@@ -22,6 +22,7 @@ import {
   Tooltip,
   CartesianGrid,
   ReferenceLine,
+  Legend,
 } from 'recharts';
 import {
   computePatientStats,
@@ -430,7 +431,13 @@ export default function ClinicianDashboard({
                         y={activePatient.targetFlexionDeg}
                         stroke="#147a53"
                         strokeDasharray="5 4"
-                        label={{ value: 'Target', position: 'insideTopRight', fontSize: 11, fill: '#147a53' }}
+                        label={{
+                          value: `Target ${activePatient.targetFlexionDeg}°`,
+                          position: 'insideBottomLeft',
+                          dy: -4,
+                          fontSize: 11,
+                          fill: '#147a53',
+                        }}
                       />
                       <Area
                         type="monotone"
@@ -471,6 +478,11 @@ export default function ClinicianDashboard({
                           fontFamily: 'JetBrains Mono, monospace',
                         }}
                       />
+                      <Legend
+                        iconType="circle"
+                        iconSize={8}
+                        wrapperStyle={{ fontSize: 11, paddingTop: 4 }}
+                      />
                       <Line
                         type="monotone"
                         dataKey="pain"
@@ -509,10 +521,10 @@ export default function ClinicianDashboard({
                     <th>Date</th>
                     <th>Protocol</th>
                     <th>Reps</th>
-                    <th>Peak ROM</th>
-                    <th>Ext Lag</th>
+                    <th>ROM</th>
+                    <th>Lag</th>
                     <th>Hold</th>
-                    <th>Asymmetry</th>
+                    <th>Asym</th>
                     <th>Pain</th>
                     <th>Score</th>
                     <th>Notes / Flags</th>
